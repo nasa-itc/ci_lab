@@ -364,7 +364,7 @@ void CI_LAB_ReadUpLink(void)
             /* bad size, report as ingest error */
             CI_LAB_Global.HkTlm.Payload.IngestErrors++;
 
-            bytes = CI_LAB_Global.NextIngestBufPtr->Msg.Byte;
+            bytes = (void *)&CI_LAB_Global.NextIngestBufPtr->Msg;
             CFE_EVS_SendEvent(CI_LAB_INGEST_LEN_ERR_EID, CFE_EVS_EventType_ERROR,
                               "CI: L%d, cmd %0x%0x %0x%0x dropped, bad length=%d\n", __LINE__, bytes[0], bytes[1],
                               bytes[2], bytes[3], (int)status);
