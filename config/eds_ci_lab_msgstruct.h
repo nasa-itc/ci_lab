@@ -1,7 +1,7 @@
 /************************************************************************
- * NASA Docket No. GSC-18,719-1, and identified as “core Flight System: Bootes”
+ * NASA Docket No. GSC-19,200-1, and identified as "cFS Draco"
  *
- * Copyright (c) 2020 United States Government as represented by the
+ * Copyright (c) 2023 United States Government as represented by the
  * Administrator of the National Aeronautics and Space Administration.
  * All Rights Reserved.
  *
@@ -18,12 +18,15 @@
 
 /**
  * @file
- *   Define CI Lab Performance IDs
+ *   Specification for the CI_LAB command and telemetry
+ *   message data types.
  */
-#ifndef CI_LAB_PERFIDS_H
-#define CI_LAB_PERFIDS_H
+#ifndef EDS_CI_LAB_MSGSTRUCT_H
+#define EDS_CI_LAB_MSGSTRUCT_H
 
-#define CI_LAB_MAIN_TASK_PERF_ID  32
-#define CI_LAB_SOCKET_RCV_PERF_ID 33
+/************************************************************************
+ * Includes
+ ************************************************************************/
+#include "ci_lab_eds_typedefs.h"
 
 #endif

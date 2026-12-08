@@ -1,7 +1,7 @@
 /************************************************************************
- * NASA Docket No. GSC-18,719-1, and identified as “core Flight System: Bootes”
+ * NASA Docket No. GSC-19,200-1, and identified as "cFS Draco"
  *
- * Copyright (c) 2020 United States Government as represented by the
+ * Copyright (c) 2023 United States Government as represented by the
  * Administrator of the National Aeronautics and Space Administration.
  * All Rights Reserved.
  *
@@ -27,23 +27,45 @@
 ** Required header files...
 */
 #include "common_types.h"
-#include "cfe.h"
-
 #include "osapi.h"
+#include "cfe.h"
+#include "cfe_config.h"
+
+#include "ci_lab_mission_cfg.h"
+#include "ci_lab_platform_cfg.h"
+#include "ci_lab_eventids.h"
+#include "ci_lab_dispatch.h"
+#include "ci_lab_cmds.h"
+
+#include "ci_lab_msg.h"
 
 #include <string.h>
 #include <errno.h>
 #include <unistd.h>
 
-/****************************************************************************/
-
-#define CI_LAB_BASE_UDP_PORT 5012
-#define CI_LAB_MAX_INGEST    768
-#define CI_LAB_PIPE_DEPTH    32
+/************************************************************************
+ * Macro Definitions
+ ************************************************************************/
 
 /************************************************************************
 ** Type Definitions
 *************************************************************************/
+
+typedef struct
+{
+    bool            SocketConnected;
+    bool            Scheduled;
+    bool            AllowPassthrough;
+    CFE_SB_PipeId_t CommandPipe;
+    osal_id_t       SocketID;
+    OS_SockAddr_t   SocketAddress;
+
+    CI_LAB_HkTlm_t HkTlm;
+
+    void  *NetBufPtr;
+    size_t NetBufSize;
+
+} CI_LAB_GlobalData_t;
 
 /****************************************************************************/
 /*
@@ -52,13 +74,12 @@
 ** Note: Except for the entry point (CI_LAB_AppMain), these
 **       functions are not called from any other source module.
 */
-void CI_Lab_AppMain(void);
+void CI_LAB_AppMain(void);
 void CI_LAB_TaskInit(void);
-void CI_LAB_ProcessCommandPacket(CFE_SB_Buffer_t *SBBufPtr);
-void CI_LAB_ProcessGroundCommand(CFE_SB_Buffer_t *SBBufPtr);
 void CI_LAB_ResetCounters_Internal(void);
 void CI_LAB_ReadUpLink(void);
 
-bool CI_LAB_VerifyCmdLength(CFE_MSG_Message_t *MsgPtr, size_t ExpectedLength);
+/* Global State Object */
+extern CI_LAB_GlobalData_t CI_LAB_Global;
 
 #endif
