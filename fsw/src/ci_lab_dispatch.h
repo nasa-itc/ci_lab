@@ -1,7 +1,7 @@
 /************************************************************************
- * NASA Docket No. GSC-18,719-1, and identified as “core Flight System: Bootes”
+ * NASA Docket No. GSC-19,200-1, and identified as "cFS Draco"
  *
- * Copyright (c) 2020 United States Government as represented by the
+ * Copyright (c) 2023 United States Government as represented by the
  * Administrator of the National Aeronautics and Space Administration.
  * All Rights Reserved.
  *
@@ -18,14 +18,22 @@
 
 /**
  * @file
- *   Define CI Lab Message IDs
+ *   This is the dispatch hdr file for the Command Ingest lab application.
  */
-#ifndef CI_LAB_MSGIDS_H
-#define CI_LAB_MSGIDS_H
+#ifndef CI_LAB_DISPATCH_H
+#define CI_LAB_DISPATCH_H
 
-#define CI_LAB_CMD_MID     0x18E0
-#define CI_LAB_SEND_HK_MID 0x18E1
+/*
+** Required header files...
+*/
+#include "common_types.h"
+#include "cfe_sb_api_typedefs.h"
 
-#define CI_LAB_HK_TLM_MID 0x08E0
+/**
+ * @brief Process a message/packet received from the Software Bus
+ *
+ * @param SBBufPtr Pointer to buffer received from the pipe
+ */
+void CI_LAB_TaskPipe(const CFE_SB_Buffer_t *SBBufPtr);
 
 #endif
